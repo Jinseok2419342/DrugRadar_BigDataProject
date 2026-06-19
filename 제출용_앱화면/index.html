@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrugRadar — 앱 화면 모음 (제출용)</title>
+<style>
+  :root{
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f8fafc;
+    --teal:#0f9f8f; --red:#dc2626; --accent:#0ea5e9;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:32px 24px 80px}
+
+  header.hero{
+    background:linear-gradient(135deg,#0f172a,#155e63); color:#fff;
+    border-radius:18px; padding:38px 36px; margin-bottom:14px;
+  }
+  header.hero h1{margin:0 0 6px; font-size:30px; letter-spacing:-.3px}
+  header.hero p{margin:4px 0; color:#cbd5e1; font-size:15px}
+  header.hero .tag{font-size:13px; color:#5eead4}
+  .meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; font-size:13px; color:#e2e8f0}
+  .meta b{color:#fff}
+
+  .note{
+    background:#fff; border:1px solid var(--line); border-left:4px solid var(--accent);
+    border-radius:10px; padding:14px 18px; margin:14px 0 26px; font-size:14px; color:#374151;
+  }
+  .note code{background:#eef2ff; padding:1px 6px; border-radius:5px; font-size:13px}
+
+  nav.toc{
+    background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:16px 20px; margin-bottom:34px; font-size:14px;
+  }
+  nav.toc strong{display:block; margin-bottom:8px; font-size:13px; color:var(--muted); letter-spacing:.04em}
+  nav.toc ol{margin:0; padding-left:20px; columns:2; column-gap:32px}
+  nav.toc a{color:#0f766e; text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+
+  section.grp{margin:0 0 14px}
+  section.grp > h2{
+    font-size:21px; margin:38px 0 4px; padding-bottom:8px;
+    border-bottom:2px solid var(--teal);
+  }
+  section.grp > h2 .en{color:var(--muted); font-weight:500; font-size:15px}
+  section.grp > .desc{color:var(--muted); font-size:14px; margin:0 0 18px}
+
+  figure.shot{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    margin:0 0 26px; padding:18px 18px 20px; box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  figure.shot figcaption{margin:0 0 12px}
+  figure.shot .cap-t{font-size:16px; font-weight:700}
+  figure.shot .badge{
+    display:inline-block; font-size:11px; font-weight:700; color:#fff; background:var(--teal);
+    border-radius:999px; padding:2px 10px; margin-right:8px; vertical-align:middle;
+  }
+  figure.shot .badge.bonus{background:#7c3aed}
+  figure.shot .cap-d{font-size:13.5px; color:var(--muted); margin-top:4px}
+  figure.shot img{
+    width:100%; height:auto; display:block; margin-top:12px;
+    border:1px solid var(--line); border-radius:8px;
+  }
+
+  footer{margin-top:40px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted)}
+
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none; padding:0}
+    header.hero{background:#0f172a !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; border-radius:0}
+    nav.toc{display:none}
+    .note{break-inside:avoid}
+    section.grp > h2{break-before:page}
+    section.grp:first-of-type > h2{break-before:auto}
+    figure.shot{break-inside:avoid; box-shadow:none; border:1px solid #ccc}
+    figure.shot img{border:1px solid #ccc}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🩺 DrugRadar — 앱 화면 모음</h1>
+    <p class="tag">Streamlit App Screens (Submission Package)</p>
+    <p>환자 리뷰 215,063건에서 심각한 약물 부작용(ADE) 위험을 탐지하는 빅데이터 대시보드의 전체 화면 캡처입니다.</p>
+    <div class="meta">
+      <span><b>작성자</b> 장진석 / 20241499</span>
+      <span><b>구성</b> 5개 페이지 · 13개 화면</span>
+      <span><b>데이터</b> UCI Drug Review (Drugs.com), Kaggle 재배포본</span>
+    </div>
+  </header>
+
+  <div class="note">
+    📂 이 폴더는 <b>앱을 실행하지 않아도</b> 화면을 확인할 수 있는 제출용 패키지입니다.
+    이 <code>index.html</code>을 브라우저로 열면 모든 화면을 한 번에 볼 수 있고,
+    <b>Ctrl/Cmd + P → PDF로 저장</b>하면 페이지별로 깔끔하게 나뉜 제출용 PDF가 됩니다.
+    각 PNG 파일을 개별로 제출에 사용해도 됩니다.
+  </div>
+
+  <nav class="toc">
+    <strong>목차 (CONTENTS)</strong>
+    <ol>
+      <li><a href="#p1">EDA 대시보드 — 요약 / 결측·스키마 / 분포 / 특성</a></li>
+      <li><a href="#p2">인사이트 시각화 — 평점·IQR / 키워드 / 추이</a></li>
+      <li><a href="#p3">모델 서비스 — 성능·비교 / 위험도 예측 / 멀티모달</a></li>
+      <li><a href="#p4">데이터 조회 — 검색 · 필터 · CSV</a></li>
+      <li><a href="#p5">AI 상담 챗봇 — 모니터링 요약 / 근거 기반 답변</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===== 1. EDA ===== -->
+  <section class="grp" id="p1">
+    <h2>1️⃣ EDA 대시보드 <span class="en">— EDA Dashboard</span></h2>
+    <p class="desc">데이터 규모·결측·분포를 탐색하고, 원본 7컬럼에서 만든 특성을 확인하는 페이지입니다.</p>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">요약</span>핵심 지표 + EDA 발견 요약 + 상위 약물</div>
+        <div class="cap-d">데이터 출처·리뷰 수(50,000)·약물 수(2,503)·평균 평점(6.98)·위험군 비율(18.7%)과 약물별 요약 통계.</div>
+      </figcaption>
+      <img src="01_eda_1_summary.png" alt="EDA 요약 탭">
+    </figure>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">결측/스키마</span>컬럼별 결측치·자료형</div>
+        <div class="cap-d">핵심 컬럼(review·rating)에는 결측이 거의 없음을 확인하고 보정 방식을 설명합니다.</div>
+      </figcaption>
+      <img src="01_eda_2_missing.png" alt="EDA 결측/스키마 탭">
+    </figure>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">분포 그래프</span>평점 · 리뷰 길이 · 위험군 비율</div>
+        <div class="cap-d">평점 J자형 분포, 위험군 리뷰가 더 긴 경향, 위험군 약 18.6%의 불균형 데이터.</div>
+      </figcaption>
+      <img src="01_eda_3_dist.png" alt="EDA 분포 그래프 탭">
+    </figure>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">특성 엔지니어링</span>원본 컬럼 → 새로 만든 특성</div>
+        <div class="cap-d">각 특성의 EDA 근거와 <b>모델 사용/라벨 정의용(학습 제외)</b> 여부를 한눈에 정리합니다.</div>
+      </figcaption>
+      <img src="01_eda_4_features.png" alt="EDA 특성 엔지니어링 탭">
+    </figure>
+  </section>
+
+  <!-- ===== 2. Visualization ===== -->
+  <section class="grp" id="p2">
+    <h2>2️⃣ 인사이트 시각화 <span class="en">— Insight Visualization</span></h2>
+    <p class="desc">약물별 위험군 비율, 평점 대비 위험 산점도, 키워드 차이, 시간 추이를 해석 캡션과 함께 보여줍니다.</p>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">평점/IQR</span>위험군 비율 Top20 · 산점도 · Box Plot</div>
+        <div class="cap-d">평점이 낮을수록 위험군 비율이 높아지는 음의 관계와, 약물별 IQR 기준 저평점 이상치.</div>
+      </figcaption>
+      <img src="02_viz_1_rating_iqr.png" alt="시각화 평점/IQR 탭">
+    </figure>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">키워드 비교</span>위험군 vs 안전군 어휘</div>
+        <div class="cap-d">위험군은 심각 증상 계열 단어, 안전군은 효과·개선 계열 단어가 상위 — 텍스트만으로 분류 가능한 근거.</div>
+      </figcaption>
+      <img src="02_viz_2_keywords.png" alt="시각화 키워드 비교 탭">
+    </figure>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">시간 추이</span>월별 평점·위험군 비율</div>
+        <div class="cap-d">선택 약물의 평균 평점과 위험군 비율이 시간에 따라 어떻게 움직이는지 모니터링합니다.</div>
+      </figcaption>
+      <img src="02_viz_3_trend.png" alt="시각화 시간 추이 탭">
+    </figure>
+  </section>
+
+  <!-- ===== 3. Model Service ===== -->
+  <section class="grp" id="p3">
+    <h2>3️⃣ 모델 서비스 <span class="en">— Risk Prediction & LLM Report</span></h2>
+    <p class="desc">약물명·증상을 입력하면 위험도(%)를 예측하고, 규칙 기반 + LLM 상담 리포트를 제공합니다. 모델 비교·혼동행렬·특성 중요도도 함께 확인합니다.</p>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">성능 · 비교</span>모델 비교표 · 혼동행렬 · 특성 중요도</div>
+        <div class="cap-d"><b>누수(leakage) 제거</b> 평가. RandomForest(배포) / HistGradientBoosting / 단순 규칙 베이스라인 비교. 특성 중요도 상위는 rating·hospital·er 등 의미 있는 위험 토큰.</div>
+      </figcaption>
+      <img src="03_model_1_overview.png" alt="모델 서비스 성능·비교">
+    </figure>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">위험도 예측</span>입력 → 위험도 % + AI 리포트</div>
+        <div class="cap-d">"chest pain / heart racing" 증상 입력에 대한 위험도 점수, 위험군/안전군 판정, IQR 이상치 여부, 규칙 기반 + LLM 심층 리포트, 과거 유사 리뷰.</div>
+      </figcaption>
+      <img src="03_model_2_prediction.png" alt="모델 서비스 위험도 예측 결과">
+    </figure>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge bonus">보너스</span>약통 이미지 멀티모달 인식</div>
+        <div class="cap-d">약통 사진(L-Methylfolate) 업로드 → 비전 LLM(Ollama→OpenAI)이 약물명 인식. 모델 미구동 시 <b>파일명 기반 매칭</b>으로 자동 대체되어 화면이 깨지지 않음.</div>
+      </figcaption>
+      <img src="03_model_3_multimodal.png" alt="모델 서비스 약통 이미지 인식">
+    </figure>
+  </section>
+
+  <!-- ===== 4. Data ===== -->
+  <section class="grp" id="p4">
+    <h2>4️⃣ 데이터 조회 <span class="en">— Data Browser</span></h2>
+    <p class="desc">원본 컬럼과 특성 엔지니어링 결과를 키워드/약물로 검색·필터링하고 CSV로 내려받습니다.</p>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">검색 · 필터 · CSV</span>리뷰/약물 검색 + 컬럼 선택</div>
+        <div class="cap-d">위험 라벨·키워드·약물명으로 필터링한 결과 테이블과 다운로드 버튼.</div>
+      </figcaption>
+      <img src="04_data_browser.png" alt="데이터 조회">
+    </figure>
+  </section>
+
+  <!-- ===== 5. Chatbot ===== -->
+  <section class="grp" id="p5">
+    <h2>5️⃣ AI 상담 챗봇 <span class="en">— Grounded Chatbot</span></h2>
+    <p class="desc">선택한 약물의 리뷰 통계·부작용 키워드·대표 리뷰에 <b>근거</b>해 답변합니다. LLM이 없어도 데이터 기반 규칙 답변으로 동작합니다(오프라인 안전).</p>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">모니터링 요약</span>약물 지표 + 부작용 키워드 차트</div>
+        <div class="cap-d">리뷰 수·평균 평점·위험군 비율과, 챗봇 답변의 근거가 되는 부작용/증상 키워드 빈도.</div>
+      </figcaption>
+      <img src="05_chatbot_1_summary.png" alt="챗봇 모니터링 요약">
+    </figure>
+
+    <figure class="shot">
+      <figcaption>
+        <div class="cap-t"><span class="badge">근거 기반 답변</span>질문 → 데이터 기반 응답</div>
+        <div class="cap-d">"흔한 부작용은?" 질문에 리뷰 데이터에서 추출한 키워드(통증·출혈·경련 등)로 답변. (이 캡처는 LLM 미구동 환경의 규칙 기반 폴백 응답)</div>
+      </figcaption>
+      <img src="05_chatbot_2_answer.png" alt="챗봇 근거 기반 답변">
+    </figure>
+  </section>
+
+  <footer>
+    DrugRadar · 빅데이터 분석 프로그래밍 기말 프로젝트 (장진석 / 20241499) · 데이터: UCI Drug Review Dataset (Drugs.com), Kaggle 재배포본<br>
+    ⚠️ 본 서비스의 예측은 의학적 진단이 아니라 참고용 신호입니다. 긴급 증상은 의료기관 상담이 우선입니다.
+  </footer>
+
+</div>
+</body>
+</html>
