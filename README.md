@@ -225,6 +225,8 @@ flowchart TB
 
 ## 🚀 빠른 시작 (Quick Start)
 
+### OpenAI API를 사용하고 싶은 경우 - `.env.example`을 `.env`로 복사하고 실제 키를 넣습니다(`.env`는 git에 커밋되지 않음).
+
 ```bash
 git clone https://github.com/Jinseok2419342/DrugRadar_BigDataProject.git
 cd DrugRadar_BigDataProject

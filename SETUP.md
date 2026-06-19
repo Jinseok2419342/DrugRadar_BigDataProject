@@ -24,6 +24,10 @@ streamlit run app.py                # → http://localhost:8501
 LLM(Ollama/OpenAI)이 없어도 **규칙 기반 폴백**으로 모든 기능이 동작합니다. 데이터도
 다운로드돼 있지 않으면 자동으로 **데모 샘플**로 대체되므로, 위 4줄이면 바로 실행됩니다.
 
+### OpenAI API를 사용하고 싶은 경우 - `.env.example`을 `.env`로 복사하고 실제 키를 넣습니다(`.env`는 git에 커밋되지 않음).
+
+<br>
+
 ---
 
 ## 0. 사전 준비물 (Prerequisites)
